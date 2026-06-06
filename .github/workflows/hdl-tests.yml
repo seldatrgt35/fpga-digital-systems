@@ -1,0 +1,25 @@
+name: HDL tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install GHDL
+        uses: ghdl/setup-ghdl@v1
+        with:
+          version: latest
+          backend: mcode
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get install --yes iverilog
+
+      - name: Run self-checking testbenches
+        run: python3 scripts/run_all.py

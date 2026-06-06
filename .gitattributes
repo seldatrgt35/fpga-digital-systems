@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.v text eol=lf
+*.vhd text eol=lf
+*.vhdl text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+*.pdf binary
+*.docx binary
